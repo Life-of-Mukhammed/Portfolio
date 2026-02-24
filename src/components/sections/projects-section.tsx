@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Github } from 'lucide-react';
 
-type Category = 'All' | 'Full Stack' | 'SMM' | 'Startup';
+type Category = 'All' | 'Full Stack' | 'SMM';
 
 export function ProjectsSection() {
   const [filter, setFilter] = useState<Category>('All');
@@ -18,7 +18,7 @@ export function ProjectsSection() {
     (project) => filter === 'All' || project.category === filter
   );
 
-  const categories: Category[] = ['All', 'Full Stack', 'Startup', 'SMM'];
+  const categories: Category[] = ['All', 'Full Stack', 'SMM'];
 
   return (
     <section id="projects" className="section-container bg-secondary">

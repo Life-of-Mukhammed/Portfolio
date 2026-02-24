@@ -1,7 +1,7 @@
 export type Project = {
   id: number;
   title: string;
-  category: 'Full Stack' | 'SMM' | 'Startup';
+  category: 'Full Stack' | 'SMM';
   description: string;
   image: string;
   tags: string[];
@@ -15,3 +15,12 @@ export type Skill = {
   name: string;
   icon: React.ComponentType<{ className?: string }>;
 };
+
+export type StartupProject = {
+  name: string;
+  description: string;
+  role: string;
+  impact: string;
+};
+
+export type EntrepreneurialStrength = string;
