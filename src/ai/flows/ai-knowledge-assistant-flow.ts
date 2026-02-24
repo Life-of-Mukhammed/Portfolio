@@ -50,7 +50,7 @@ const AIKnowledgeAssistantPromptInputSchema = z.object({
     smm_projects_count: z.string(),
     startup_projects: z.string(),
   }),
-  '.': z.string().describe("The user's question about Mukhammadzokhid."),
+  question: z.string().describe("The user's question about Mukhammadzokhid."),
 });
 
 const aiKnowledgeAssistantPrompt = ai.definePrompt({
@@ -90,7 +90,7 @@ Languages:
 
 --- End of Profile ---
 
-User Question: {{{.}}}
+User Question: {{{question}}}
 
 AI Answer:`,
 });
@@ -164,7 +164,7 @@ const aiKnowledgeAssistantFlow = ai.defineFlow(
       },
     };
 
-    const { output } = await aiKnowledgeAssistantPrompt({ ...profileData, '.': input });
+    const { output } = await aiKnowledgeAssistantPrompt({ ...profileData, question: input });
     return output!;
   }
 );

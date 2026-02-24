@@ -33,7 +33,7 @@ export default function AIChat() {
       const assistantMessage: Message = { role: 'assistant', content: assistantResponse };
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
-      const errorMessage: Message = { role: 'assistant', content: "Sorry, I'm having trouble connecting. Please try again later." };
+      const errorMessage: Message = { role: 'assistant', content: "An error occurred. Please try again, we are working on it." };
       setMessages((prev) => [...prev, errorMessage]);
       console.error('AI Chat Error:', error);
     } finally {
