@@ -30,21 +30,44 @@ export async function aiKnowledgeAssistant(
   return aiKnowledgeAssistantFlow(input);
 }
 
+const AIKnowledgeAssistantPromptInputSchema = z.object({
+  name: z.string(),
+  title: z.string(),
+  age: z.number(),
+  location: z.string(),
+  experience_years: z.number(),
+  bio: z.string(),
+  languages: z.array(z.string()),
+  roles: z.array(z.string()),
+  tech_stack: z.object({
+    frontend: z.array(z.string()),
+    backend: z.array(z.string()),
+    state_management: z.array(z.string()),
+    tools: z.array(z.string()),
+  }),
+  projects_summary: z.object({
+    fullstack_projects_count: z.string(),
+    smm_projects_count: z.string(),
+    startup_projects: z.string(),
+  }),
+  '.': z.string().describe("The user's question about Mukhammadzokhid."),
+});
+
 const aiKnowledgeAssistantPrompt = ai.definePrompt({
   name: 'aiKnowledgeAssistantPrompt',
-  input: { schema: AIKnowledgeAssistantInputSchema },
+  input: { schema: AIKnowledgeAssistantPromptInputSchema },
   output: { schema: AIKnowledgeAssistantOutputSchema },
   prompt: `You are an AI assistant designed to answer questions about Mukhammadzokhid, a Full Stack Developer, SMM Specialist, and Startuper. Use the provided information about him to answer the user's questions comprehensively and professionally. If you cannot find the answer in the provided context, state that you don't have enough information.
 
 --- Mukhammadzokhid's Profile ---
 
-Name: Mukhammadzokhid
-Title: Full Stack Developer | SMM Specialist | Startuper
-Age: 17
-Location: Tashkent, Uzbekistan
-Experience: More than 3 years
+Name: {{name}}
+Title: {{title}}
+Age: {{age}}
+Location: {{location}}
+Experience: {{experience_years}} years
 
-Bio: Mukhammadzokhid is a highly ambitious and multi-skilled Full Stack Developer, SMM Specialist, and Startuper with more than 3 years of experience. He has completed over 50 Full Stack projects and 10+ SMM campaigns. He builds scalable web platforms, startup products, and AI-powered systems. His mission is to combine technology, marketing, and entrepreneurship to create impactful digital solutions.
+Bio: {{bio}}
 
 Roles:
 {{#each roles}}- {{this}}
