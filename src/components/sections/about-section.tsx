@@ -20,7 +20,7 @@ export function AboutSection() {
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {profileData.languages.map((lang) => (
-              <div key={lang.name} className="glassmorphism rounded-lg p-3 text-center">
+              <div key={lang.name} className="bg-card rounded-lg p-3 text-center border">
                 <p className="font-semibold">{lang.name}</p>
                 <p className="text-sm text-muted-foreground">{lang.level}</p>
               </div>
@@ -29,7 +29,7 @@ export function AboutSection() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {stats.map((stat, index) => (
-            <Card key={index} className="glassmorphism text-center">
+            <Card key={index} className="text-center">
               <CardHeader>
                 <stat.icon className="h-10 w-10 mx-auto text-primary" />
               </CardHeader>
