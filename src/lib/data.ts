@@ -1,4 +1,4 @@
-import type { Project, Skill, Certificate, Recognition } from './types';
+import type { Project, Skill } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 import { ReactLogo, NextjsLogo, TypeScriptLogo, TailwindCssLogo, NodeJsLogo, MongoDbLogo, FirebaseLogo, GitLogo } from '@/components/icons';
 
@@ -102,80 +102,4 @@ export const projects: Project[] = [
     tags: ['Next.js', 'GSAP', 'Framer Motion'],
     liveUrl: '#',
   },
-];
-
-export const certificates: Certificate[] = [
-    {
-      title: "Full Stack Web Development Certification",
-      issuer: "Professional IT Training Program",
-      description: "Completed intensive full stack development training covering frontend, backend, databases, and deployment.",
-      skills_validated: [
-        "React.js",
-        "Node.js",
-        "MongoDB",
-        "REST APIs",
-        "Authentication Systems"
-      ],
-      year: "2023"
-    },
-    {
-      title: "SMM & Digital Marketing Certification",
-      issuer: "Digital Marketing Program",
-      description: "Completed social media marketing and content strategy training including analytics and advertising.",
-      skills_validated: [
-        "Instagram Growth",
-        "Telegram Marketing",
-        "Meta Ads Manager",
-        "Content Strategy",
-        "Audience Analytics"
-      ],
-      year: "2023"
-    },
-    {
-      title: "AI Integration & Automation Workshop",
-      issuer: "AI Development Bootcamp",
-      description: "Training focused on integrating AI systems, chatbots, and automation tools into web platforms.",
-      skills_validated: [
-        "AI APIs",
-        "Chatbot Systems",
-        "Automation Logic",
-        "Prompt Engineering"
-      ],
-      year: "2024"
-    },
-    {
-      title: "Entrepreneurship & Startup Fundamentals",
-      issuer: "Startup Accelerator Program",
-      description: "Training on startup building, product validation, MVP creation, and business strategy.",
-      skills_validated: [
-        "Startup Strategy",
-        "Product-Market Fit",
-        "Business Model Design",
-        "Growth Strategy"
-      ],
-      year: "2024"
-    }
-];
-
-export const recognitions: Recognition[] = [
-    {
-      title: "50+ Successfully Delivered Projects",
-      type: "Professional Milestone",
-      description: "Consistently delivered scalable full stack projects with production-level architecture."
-    },
-    {
-      title: "10+ Managed Marketing Campaigns",
-      type: "Marketing Achievement",
-      description: "Handled content strategy, engagement optimization, and campaign growth."
-    },
-    {
-      title: "Multilingual Advantage",
-      type: "Global Communication Skill",
-      description: "Fluent in 6 languages enabling international collaboration and expansion."
-    },
-    {
-      title: "Continuous Self-Learning",
-      type: "Personal Development",
-      description: "Constantly improving skills in development, AI, design, and business strategy."
-    }
 ];

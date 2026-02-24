@@ -15,17 +15,3 @@ export type Skill = {
   name: string;
   icon: React.ComponentType<{ className?: string }>;
 };
-
-export type Certificate = {
-  title: string;
-  issuer: string;
-  description: string;
-  skills_validated: string[];
-  year: string;
-};
-
-export type Recognition = {
-  title: string;
-  type: string;
-  description: string;
-};
